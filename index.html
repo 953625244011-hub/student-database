@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <h1>Student Management System</h1>
+    </div>
+    <button id="themeBtn" class="icon-btn" title="Toggle dark mode">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat-card blue">
+        <i class="fa-solid fa-users"></i>
+        <div>
+          <h2 id="totalCount">0</h2>
+          <p>Total Students</p>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <i class="fa-solid fa-book-open"></i>
+        <div>
+          <h2 id="courseCount">0</h2>
+          <p>Courses</p>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <i class="fa-solid fa-user-plus"></i>
+        <div>
+          <h2 id="latestName">-</h2>
+          <p>Latest Added</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="panel">
+      <h3 id="formTitle"><i class="fa-solid fa-user-plus"></i> Add New Student</h3>
+      <div class="form-grid">
+        <div class="input-box">
+          <i class="fa-solid fa-user"></i>
+          <input type="text" id="name" placeholder="Student name">
+        </div>
+        <div class="input-box">
+          <i class="fa-solid fa-id-card"></i>
+          <input type="text" id="roll" placeholder="Roll number">
+        </div>
+        <div class="input-box">
+          <i class="fa-solid fa-book"></i>
+          <input type="text" id="course" placeholder="Course (e.g. BCA)">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="addBtn" class="btn primary">
+          <i class="fa-solid fa-plus"></i> <span id="addBtnText">Add Student</span>
+        </button>
+        <button id="cancelBtn" class="btn secondary hidden">
+          <i class="fa-solid fa-xmark"></i> Cancel
+        </button>
+      </div>
+    </section>
+
+    <!-- Search and sort -->
+    <section class="toolbar">
+      <div class="input-box search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="search" placeholder="Search by name, roll number or course">
+      </div>
+      <div class="input-box sort">
+        <i class="fa-solid fa-arrow-down-a-z"></i>
+        <select id="sort">
+          <option value="newest">Newest first</option>
+          <option value="oldest">Oldest first</option>
+          <option value="az">Name A to Z</option>
+          <option value="za">Name Z to A</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Student cards -->
+    <section id="list" class="list"></section>
+
+  </main>
+
+  <!-- Toast message -->
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">
+    Made with <i class="fa-solid fa-heart"></i> using HTML, CSS and JavaScript
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
